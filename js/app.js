@@ -81,18 +81,34 @@
   function speak(text, opts) {
     opts = opts || {};
     if (!window.speechSynthesis) { toast('当前浏览器不支持语音朗读'); return; }
+    var s = String(text || '').trim();
+    if (!s) return;
     try {
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(String(text || ''));
       var accent = opts.accent || store.get().settings.accent || 'en-US';
+      var u = new SpeechSynthesisUtterance(s);
       u.lang = accent;
       u.rate = opts.rate || store.get().settings.rate || 0.9;
-      u.pitch = 1.05;
-      var v = voiceCache.filter(function (x) { return x.lang && x.lang.replace('_', '-').indexOf(accent.slice(0, 2)) === 0; });
-      if (v.length) u.voice = v[0];
+      u.pitch = 1.03;
+      u.volume = 1;
+      var exact = voiceCache.filter(function (x) { return String(x.lang || '').replace('_', '-').toLowerCase() === accent.toLowerCase(); });
+      var loose = exact.length ? exact : voiceCache.filter(function (x) { return String(x.lang || '').toLowerCase().indexOf(accent.slice(0, 2).toLowerCase()) === 0; });
+      if (loose.length) u.voice = loose[0];
+      // 先 resume，避免 Chrome 把语音队列挂起；正在朗读时才 cancel
+      if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+      speechSynthesis.resume();
       speechSynthesis.speak(u);
     } catch (e) {}
   }
+
+  // 首次触摸时解锁音频（WebAudio 与 TTS）
+  var audioUnlocked = false;
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
+    try { if (window.speechSynthesis) speechSynthesis.resume(); } catch (e) {}
+  }
+  document.addEventListener('pointerdown', unlockAudio, { passive: true });
 
   /* ---------------------------- 底部弹层 ---------------------------- */
   function openSheet(html, opts) {

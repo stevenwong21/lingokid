@@ -24,7 +24,9 @@
     var st = store.get();
     var isVideo = !!e.video;
     var idx = Math.min(pr.pos || 0, lines.length - 1);
-    var playing = false, loopOn = false, autoTts = st.settings.autoTts !== false;
+    var playing = false, loopOn = false;
+    // 真实视频已内置英文旁白音轨，默认不再叠加 TTS（避免双重声音）；插画模式默认朗读
+    var autoTts = isVideo ? false : (st.settings.autoTts !== false);
     var subMode = st.settings.subMode || 'both';
     var speeds = [1, 0.75, 1.25, 1.5, 2], spdI = 0;
     var videoEl = null, timer = null, lastIdx = -1;
