@@ -1,5 +1,5 @@
 /* 灵豆英语 Service Worker — 离线缓存 */
-const CACHE = 'lingokid-v2';
+const CACHE = 'lingokid-v3';
 const ASSETS = [
   './',
   './index.html',
