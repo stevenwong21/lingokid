@@ -1,0 +1,17 @@
+{
+  "name": "灵豆英语 · 少儿英语启蒙",
+  "short_name": "灵豆英语",
+  "description": "3–12 岁少儿英语启蒙：分级视频、人教版教材同步、跟读评分、单词本与打卡。",
+  "start_url": "./index.html#/kids",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9F2",
+  "theme_color": "#FF7A45",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
